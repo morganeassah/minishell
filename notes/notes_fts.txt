@@ -1,0 +1,52 @@
+char * getenv( const char * varName );
+Cette fonction est utilisée pour récupérer le contenu d'une variable d'environnement.
+varName : définie le nom de la variable d'environnement souhaitée.
+Si la variable d'environnement demandée n'existe pas,
+un pointeur nul (NULL) vous sera retourné. Dans le cas ou la variable existe bel et bien, sa valeur (une chaine de caractères) vous sera retourné. Il ne faut surtout pas chercher à libérer la mémoire de la variable d'environnement après son utilisation : en fait, elle est stockée dans une zone de mémoire gérée par le processus et vous ne devez en aucun cas chercher à modifier cette valeur. 
+----------------------------------------
+environ est simplement un pointeur global vers le tableau des variables d'environnement du processus.
+
+envp est simplement un tableau de chaînes de caractères terminé par NULL, exactement comme argv.
+
+int main(int argc, char **argv, char **envp)
+argv contient les arguments du programme.
+envp contient les variables d'environnement.
+----------------------------------------------------------------------------------------------------------------
+readline() fait deux choses :
+
+Affiche le texte que tu lui donnes ("minishell$ ").
+Attend que l'utilisateur tape quelque chose puis appuie sur Entrée.
+-----------------------------------------------------------------
+
+typedef enum : enum (énumération)
+
+Un enum sert à définir un ensemble de constantes nommées.
+Ça crée des valeurs entières automatiquement (selon ordre ; le premier commence = 0, ++) :
+
+T_WORD = 0
+T_PIPE = 1
+T_REDIR_IN = 2
+-------------------------------------------------------------
+continue :
+continue arrête l'itération actuelle et passe directement à la suivante.
+*RECOMMENCE LA BOUCLE DEPUIS LE DEBUT SANS FAIRE LE RESTE*
+dans le lexer 
+if (is_space(line[lexer.pos]))
+{
+    lexer.pos++;
+    continue;
+}
+
+Cela signifie :
+
+J'ai trouvé un espace.
+Je l'ignore.
+Je recommence immédiatement la boucle.
+
+Sans continue, le code continuerait à exécuter les tests suivants
+(quotes, opérateurs, words), 
+ ce qui est généralement incorrect.
+ --------------------------------------
+ break :
+break quitte complètement la boucle.
+---------------------------------------

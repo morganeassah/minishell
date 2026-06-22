@@ -1,0 +1,88 @@
+#ifndef MINISHELL
+#define MINISHELL
+
+#include "printf/ft_printf.h"
+#include "printf/libft/libft.h"
+#include <string.h>
+#include <fcntl.h>
+#include <sys/wait.h>
+#include <signal.h>
+
+
+typedef enum    e_tokens_types
+{
+    T_WORD, // WORD = tout ce qui est texte, on décidera après que c'est un cmd
+    T_PIPE,
+    T_REDIR_IN, // <
+    T_REDIR_OUT, // >
+    T_APPEND,      // >>
+    T_HEREDOC,      // <<
+    T_EOF
+}   t_tokens_types;
+
+typedef struct s_tokens
+{
+    char            *value; // contenu textuel du token
+    t_tokens_types  type;
+    struct s_tokens *next; // évite de realloc car liste chaînée 
+    struct s_tokens *prev;
+}   t_tokens;
+
+typedef struct s_lexer
+{
+    char    *line;
+    int pos;
+}   t_lexer;
+
+typedef struct s_cmds
+{
+    char            **argv;
+    t_redir         *redirs; //redirections associées à la commande
+    struct s_cmds   *next;
+}   t_cmds;
+
+typedef struct s_redir
+{
+
+} t_redir;
+
+typedef struct s_shell
+{
+    char **env;
+}   t_shell;
+
+//builtins
+    //env.c
+int my_env(t_shell *shell);
+//executor
+
+//expansion
+
+//lexer
+    //lexer.c
+t_tokens    *create_token(char *value, t_tokens_types type);
+void    add_back_token(t_tokens **head, t_tokens *new);
+t_tokens    *lexer(char *line);
+    //lexer_utils
+char *consume_word (t_lexer *lexer);
+char *consume_operator(t_lexer *lexer, t_tokens_types *type);
+char *consume_quote(t_lexer *lexer);
+    //readline.c
+char *ft_readline(void);
+void    ft_add_history(char *line);
+//parser
+
+//signals
+
+//main.c
+
+//utils.c
+char **my_copy_env(char **envp);
+int is_special_operator(char c);
+t_tokens_types get_operator_type(t_lexer *lexer);
+int is_space(char c);
+int find_quote_end(t_lexer *lexer);
+
+//utils2.c
+void    free_tokens(t_tokens *head);
+#endif

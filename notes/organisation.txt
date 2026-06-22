@@ -1,0 +1,11 @@
+readline   -> récupère la commande
+lexer      -> découpe les tokens
+parser     -> organise les tokens en commandes exploitables
+builtins   -> exécute les commandes internes
+execve     -> lance les programmes externes
+pipes      -> relie les commandes
+redirections -> gère fichiers/flux
+expansion  -> remplace $VAR
+heredoc    -> saisie multi-lignes
+signaux    -> gère Ctrl+C, Ctrl+D...
+tests      -> vérifie tout
