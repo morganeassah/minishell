@@ -3,11 +3,12 @@
 int main(int argc, char **argv, char **envp)
 {
     char *line;
-
+    t_shell shell;
+    t_tokens *tokens;
     //Configs 
     (void)argv;
     (void)argc;
-    t_shell shell;
+    (void)shell; //pour test
     shell.env = my_copy_env(envp);
 
     //lsh loop 
@@ -17,7 +18,10 @@ int main(int argc, char **argv, char **envp)
         if(!line)
             break;
         ft_add_history(line);
-    
+        tokens = lexer(line);
+        print_tokens(tokens);//DEBUG
+        free_tokens(tokens);
+
         //parsing
 
         //executor

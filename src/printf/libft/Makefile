@@ -3,10 +3,7 @@ CFLAGS  = -Wall -Wextra -Werror
 
 NAME    = libft.a
 
-SRCS = \
-	get_next_line.c \
-	get_next_line_utils.c \
-	ft_isalpha.c \
+SRCS = ft_isalpha.c \
 	ft_isdigit.c \
 	ft_isalnum.c \
 	ft_isascii.c \

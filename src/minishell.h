@@ -7,6 +7,9 @@
 #include <fcntl.h>
 #include <sys/wait.h>
 #include <signal.h>
+#include <stdio.h>
+#include  <readline/readline.h>
+#include  <readline/history.h>
 
 
 typedef enum    e_tokens_types
@@ -34,6 +37,11 @@ typedef struct s_lexer
     int pos;
 }   t_lexer;
 
+typedef struct s_redir
+{
+
+} t_redir;
+
 typedef struct s_cmds
 {
     char            **argv;
@@ -41,10 +49,7 @@ typedef struct s_cmds
     struct s_cmds   *next;
 }   t_cmds;
 
-typedef struct s_redir
-{
 
-} t_redir;
 
 typedef struct s_shell
 {
@@ -67,6 +72,7 @@ t_tokens    *lexer(char *line);
 char *consume_word (t_lexer *lexer);
 char *consume_operator(t_lexer *lexer, t_tokens_types *type);
 char *consume_quote(t_lexer *lexer);
+void    print_tokens(t_tokens *head);
     //readline.c
 char *ft_readline(void);
 void    ft_add_history(char *line);

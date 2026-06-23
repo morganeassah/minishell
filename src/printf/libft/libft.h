@@ -18,9 +18,6 @@
 # include <stdio.h>
 # include <stddef.h>
 
-char	*get_next_line(int fd);
-char	*clean(char *c);
-char	*ft_get_line(char *c);
 
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 char	*ft_strjoin(char const *s1, char const *s2);
