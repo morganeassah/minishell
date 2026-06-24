@@ -3,7 +3,7 @@
 
 char	*consume_word(t_lexer *lexer)
 {
-	int	start;
+	int		start;
 
 	start = lexer->pos;
 	while (lexer->line[lexer->pos]

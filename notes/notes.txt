@@ -7,3 +7,8 @@ Quand tu lances ton programme depuis un terminal :
 Le texte minishell$ est affiché dans le terminal existant grâce à readline().
 Tu n'as rien à créer graphiquement, aucune fenêtre, aucun écran spécial.
 -----------------------------------------------
+
+
+ft_t_word_count : 
+
+si redirs (op spés sauf |) : je compte pas le token d'après 

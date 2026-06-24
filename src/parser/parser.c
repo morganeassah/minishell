@@ -33,9 +33,17 @@ Les erreurs syntaxiques que le parser gère
 "invalidcmd"    // command not found  → executor
 "ls --zzzz"     // invalid option     → ls lui-même
 "cat nofile"    // No such file       → executor
-
 */
-t_cmd   *parse(t_tokens *tokens)
+t_cmd   *parse(t_tokens *token)
 {
-
+    t_cmd	*cmd;
+	int		i;
+	//1.Relier les tokens dans argv via token->next (le argv est dansl a struct cmd)
+		//a. allouer d'avance la place pour arg-> ft_t_word_count (on ignore les redirs et les op spés)
+	cmd->argv = malloc(sizeof(char *) * t_word_count(token));
+	i = 0;
+	while (token)
+	{
+		cmd->argv[i] = ft_strdup(token->value);
+	}
 }

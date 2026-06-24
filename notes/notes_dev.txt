@@ -85,7 +85,7 @@ c// parse.c
 t_cmd   *parse(t_token *tokens);
 
 Les erreurs syntaxiques que le parser gère
-c// Uniquement des erreurs de FORME, pas de sens
+// Uniquement des erreurs de FORME, pas de sens
 
 // Parser détecte
 "| ls"          // syntax error near unexpected token `|'
