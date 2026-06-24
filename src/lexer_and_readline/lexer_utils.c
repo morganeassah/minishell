@@ -52,7 +52,7 @@ void	print_tokens(t_tokens *head)
 	current = head;
 	while (current)
 	{
-		ft_printf("type : %d, value : %s", current->type, current->value);
+		ft_printf("type : %d, value : %s\n", current->type, current->value);
 		current = current->next;
 	}
 }

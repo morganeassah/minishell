@@ -7,9 +7,7 @@ LIBFT_PATH = libft/
 SRCS1	= ft_printf.c \
 	ft_printf_utils.c
 
-SRCS2    = get_next_line.c \
-	get_next_line_utils.c \
-	ft_isalpha.c \
+SRCS2    = ft_isalpha.c \
 	ft_isdigit.c \
 	ft_isalnum.c \
 	ft_isascii.c \
@@ -19,7 +17,8 @@ SRCS2    = get_next_line.c \
 	ft_bzero.c \
 	ft_memcpy.c \
 	ft_memmove.c \
-	ft_strlcpy.c \
+	ft_strcpy.c \
+	ft_selected_cpy.c \
 	ft_atoi.c \
 	ft_isalpha.c \
 	ft_itoa.c \
