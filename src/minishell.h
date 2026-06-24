@@ -40,12 +40,15 @@ typedef struct s_redir
 {
 }	t_redir;
 
-typedef struct s_cmds
+typedef struct s_cmd
 {
-	char			**argv;
-	t_redir			*redirs; //redirections associées à la commande
-	struct s_cmds	*next;
-}	t_cmds;
+    char            **argv;       // ["ls", "-la", "/tmp", NULL] :  il contient la commande ET tous ses arguments, c'est un tableau complet.
+    char            *infile;      // < infile ; fichier de réception du  <
+    char            *outfile;     // > outfile;  fichier de réception du >
+    int             append;       // >> (1) ou > (0) : boolean 1 = écrase deux = append
+    char            *heredoc_del; // << DELIM
+    struct s_cmd    *next;        // pipe suivant
+}   t_cmd;
 
 typedef struct s_shell
 {

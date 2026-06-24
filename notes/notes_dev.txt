@@ -1,0 +1,113 @@
+Ce que le parser doit produire : 
+// Une commande simple
+typedef struct s_cmd
+{
+    char            **argv;       // ["ls", "-la", "/tmp", NULL]
+    char            *infile;      // < infile
+    char            *outfile;     // > outfile
+    int             append;       // >> (1) ou > (0)
+    char            *heredoc_del; // << DELIM
+    struct s_cmd    *next;        // pipe suivant
+}   t_cmd;
+
+// parse.c
+
+/*
+** 1. Grouper les T_WORD consécutifs → argv[]
+**    ["echo", "-n", "hello"]
+**
+** 2. Détecter les redirections et lier le T_WORD suivant
+**    T_REDIR_IN  + T_WORD → cmd->infile
+**    T_REDIR_OUT + T_WORD → cmd->outfile
+**    T_APPEND    + T_WORD → cmd->outfile + append=1
+**    T_HEREDOC   + T_WORD → cmd->heredoc_del
+**
+** 3. Détecter T_PIPE → créer un nouveau nœud cmd et chaîner
+**
+** 4. Détecter les erreurs SYNTAXIQUES uniquement :
+**    - Pipe en début / fin         : "| ls" ou "ls |"
+**    - Redirection sans fichier    : "ls >" ou "< "
+**    - Double pipe                 : "ls || echo" (pas bash avancé)
+**    - Token inattendu             : "ls > > file"
+*/
+
+t_cmd   *parse(t_token *tokens);
+
+    //error14:35Claude a répondu : Votre raisonnement de départ a quelques problèmes d'architecture fondamentaux.Votre raisonnement de départ a quelques problèmes d'architecture fondamentaux. Laissez-moi vous expliquer pourquoi, puis proposer une meilleure approche.
+Le problème avec votre approche actuelle
+Vous mélangez parsing et exécution dans la même logique. Le parser ne doit pas savoir si ls existe ou si ses flags sont valides — c'est le job de l'exécuteur. Un parser qui fait strcmp(token, "ls") devient ingérable dès que vous ajoutez des builtins, des PATH lookups, etc.
+Architecture correcte d'un parser de minishell
+Le parser a un seul rôle : transformer les tokens du lexer en un AST (Abstract Syntax Tree) ou au minimum une liste de commandes structurées.
+LEXER  →  tokens plats
+PARSER →  structure hiérarchique (AST / cmd_list)  
+EXEC   →  interprète la structure
+
+Ce que le parser doit produire
+c// Une commande simple
+typedef struct s_cmd
+{
+    char            **argv;       // ["ls", "-la", "/tmp", NULL]
+    char            *infile;      // < infile
+    char            *outfile;     // > outfile
+    int             append;       // >> (1) ou > (0)
+    char            *heredoc_del; // << DELIM
+    struct s_cmd    *next;        // pipe suivant
+}   t_cmd;
+
+pour le argv (contient la cmd + tous ses args) : ls -la | grep foo | wc -l
+
+cmd1->argv = ["ls", "-la", NULL]
+cmd1->next ──→ cmd2->argv = ["grep", "foo", NULL]
+               cmd2->next ──→ cmd3->argv = ["wc", "-l", NULL]
+                              cmd3->next = NULL
+Ce que le parser doit faire (et seulement ça)
+c// parse.c
+
+/*
+** 1. Grouper les T_WORD consécutifs → argv[]
+**    ["echo", "-n", "hello"]
+**
+** 2. Détecter les redirections et lier le T_WORD suivant
+**    T_REDIR_IN  + T_WORD → cmd->infile
+**    T_REDIR_OUT + T_WORD → cmd->outfile
+**    T_APPEND    + T_WORD → cmd->outfile + append=1
+**    T_HEREDOC   + T_WORD → cmd->heredoc_del
+**
+** 3. Détecter T_PIPE → créer un nouveau nœud cmd et chaîner
+**
+** 4. Détecter les erreurs SYNTAXIQUES uniquement :
+**    - Pipe en début / fin         : "| ls" ou "ls |"
+**    - Redirection sans fichier    : "ls >" ou "< "
+**    - Double pipe                 : "ls || echo" (pas bash avancé)
+**    - Token inattendu             : "ls > > file"
+*/
+
+t_cmd   *parse(t_token *tokens);
+
+Les erreurs syntaxiques que le parser gère
+c// Uniquement des erreurs de FORME, pas de sens
+
+// Parser détecte
+"| ls"          // syntax error near unexpected token `|'
+"ls |"          // syntax error near unexpected token `newline'
+"ls >"          // syntax error near unexpected token `newline'
+"ls > > file"   // syntax error near unexpected token `>'
+
+// Parser ne détecte PAS (c'est l'exec)
+"invalidcmd"    // command not found  → executor
+"ls --zzzz"     // invalid option     → ls lui-même
+"cat nofile"    // No such file       → executor
+---------------------------------------
+
+Le heredoc <<
+C'est la redirection la moins connue. Au lieu de lire depuis un fichier, le shell lit depuis ce que vous tapez directement dans le terminal, jusqu'à rencontrer un mot délimiteur.
+bashcat << EOF
+hello
+world
+EOF
+Le shell affiche > et attend que vous tapiez. Tout ce que vous écrivez devient le stdin de cat, jusqu'à ce que vous tapiez EOF seul sur une ligne.
+heredoc_del stocke juste ce mot délimiteur — ici "EOF". L'executor s'en sert pour savoir quand arrêter de lire.
+cat << STOP   →  heredoc_del = "STOP"
+cat << EOF    →  heredoc_del = "EOF"
+cat << FIN    →  heredoc_del = "FIN"
+C'est essentiellement un infile mais dont le contenu vient du clavier plutôt que d'un fichier sur le disque

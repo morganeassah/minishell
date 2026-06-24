@@ -7,10 +7,3 @@ Quand tu lances ton programme depuis un terminal :
 Le texte minishell$ est affiché dans le terminal existant grâce à readline().
 Tu n'as rien à créer graphiquement, aucune fenêtre, aucun écran spécial.
 -----------------------------------------------
-struct shell : struct de toutes les structs 
-
-struct tokens : type des inputs
-
-struct  cmd : relier token typé cmd sur valeur 
-
-stuct redir : rediriger les cmd qui ont des déviations (ex : >>)
