@@ -45,7 +45,7 @@ typedef struct s_cmd
     char            **argv;       // ["ls", "-la", "/tmp", NULL] :  il contient la commande ET tous ses arguments, c'est un tableau complet.
     char            *infile;      // < infile ; fichier de réception du  <
     char            *outfile;     // > outfile;  fichier de réception du >
-    int             append;       // >> (1) ou > (0) : boolean 1 = écrase deux = append
+    int             append;       // >> (1) ou > (0) : boolean 1 = écrase 2 = append
     char            *heredoc_del; // << DELIM
     struct s_cmd    *next;        // pipe suivant
 }   t_cmd;

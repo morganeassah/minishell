@@ -34,16 +34,43 @@ Les erreurs syntaxiques que le parser gère
 "ls --zzzz"     // invalid option     → ls lui-même
 "cat nofile"    // No such file       → executor
 */
-t_cmd   *parse(t_tokens *token)
+t_cmd   *parse(t_tokens *head)
 {
+	//il faudra init cmd
     t_cmd	*cmd;
 	int		i;
-	//1.Relier les tokens dans argv via token->next (le argv est dansl a struct cmd)
+	t_tokens	*current;
+	//1.Relier les tokens dans argv via token->next (le argv est dans la struct cmd)
 		//a. allouer d'avance la place pour arg-> ft_t_word_count (on ignore les redirs et les op spés)
-	cmd->argv = malloc(sizeof(char *) * t_word_count(token));
+	current = head;
+	cmd->argv = malloc(sizeof(char *) * (t_word_count(current) + 1));
 	i = 0;
-	while (token)
+	while (current)
 	{
-		cmd->argv[i] = ft_strdup(token->value);
+		//Il faut que tu rajoutes les gestions d'erreurs de syntaxe (après executor reviens là)
+		if(current->type == T_WORD)
+		{
+			cmd->argv[i] = ft_strdup(current->value);
+			i++;
+		}
+		else if (current ->type == T_REDIR_IN && current->next->type == T_WORD)
+		{
+			cmd->infile = current->next->value;
+			current = current->next;
+		}
+		//faudra skip le word pour pas le copier en plus
+		else if((current ->type == T_REDIR_OUT && current->next->type == T_WORD))
+		{
+			cmd->outfile = current->next->value;
+			current = current->next;
+		}
+			else if ((current ->type == T_APPEND && current->next->type == T_WORD))
+		{
+			cmd->outfile = current->next->value;
+			cmd->append = 1;
+			current = current->next;
+		}
+		current = current->next;
 	}
+	cmd->argv[i] = NULL;
 }
