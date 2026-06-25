@@ -1,7 +1,7 @@
 readline   -> récupère la commande
 lexer      -> découpe les tokens
-parser     -> organise les tokens en commandes exploitables
 
+parser     -> organise les tokens en commandes exploitables
 builtins   -> exécute les commandes internes
 execve     -> lance les programmes externes
 pipes      -> relie les commandes

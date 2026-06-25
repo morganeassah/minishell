@@ -32,12 +32,13 @@ typedef struct s_tokens
 
 typedef struct s_lexer
 {
-	char	*line;
-	int		pos;
+	char		*	line;
+	int				pos;
 }	t_lexer;
 
 typedef struct s_redir
 {
+
 }	t_redir;
 
 typedef struct s_cmd
@@ -52,11 +53,14 @@ typedef struct s_cmd
 
 typedef struct s_shell
 {
-	char	**env;
+	char			**env;
+	t_cmd			*cmd;
+	int				exit_code;
 }	t_shell;
 
 //builtins
 	//env.c
+char				**my_copy_env(char **envp);
 int	my_env(t_shell *shell);
 //executor
 
@@ -82,7 +86,7 @@ char				*ft_readline(void);
 void				ft_add_history(char *line);
 
 //parser
-t_cmd   *parse(t_tokens *token);
+t_cmd				*parse(t_tokens *token);
 	//parser_utils
 int t_word_count(t_tokens *head);
 //signals
@@ -90,8 +94,6 @@ int t_word_count(t_tokens *head);
 //main.c
 
 //utils.c
-
-char					**my_copy_env(char **envp);
 int						is_special_operator(char c);
 t_tokens_types			get_operator_type(t_lexer *lexer);
 int						is_space(char c);
