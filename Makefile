@@ -8,7 +8,11 @@ READLINE = -lreadline
 INCLUDES =	-I$(PRINTF_DIR) -I$(LIBFT_DIR)
 LIBS =	-L$(PRINTF_DIR) -lftprintf -L$(LIBFT_DIR) -lft -lreadline
 
-SRC = src/main.c src/builtins/env.c  src/lexer_and_readline/lexer.c  src/lexer_and_readline/lexer_utils.c  src/lexer_and_readline/readline.c src/utils2.c src/utils.c 
+SRC = $(wildcard src/*.c) \
+	  $(wildcard src/builtins/*.c) \
+	  $(wildcard src/parser/*.c) \
+	  $(wildcard src/executor/*.c) \
+	  $(wildcard src/lexer_and_readline/*.c)
 OBJ =	$(SRC:.c=.o)
 NAME =	minishell
 

@@ -20,3 +20,8 @@ return convention of exit ;
 126	Command found but not executable (permission issue)
 127	Command not found
 128+N	Command terminated by signal N (for example, 130 = Ctrl+C and 137 = SIGKI
+-----------------------------------------------------------
+Quand ton OS libère de la mémoire d'un processus, il ne l'efface pas — il la marque juste comme "disponible". Quand malloc te la redonne, elle contient encore ce qu'il y avait avant.
+Concrètement, imagine que cette zone mémoire a servi à stocker une string "toto" dans un processus précédent. Ton malloc te rend cette zone, et next_cmd->infile vaut maintenant l'adresse de "toto" — sans que tu aies rien fait.
+C'est pour ça que bzero existe — pour remettre tout à zéro et partir sur une base propre.
+------------------------------------------------------------------------------

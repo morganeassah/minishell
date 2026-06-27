@@ -1,4 +1,4 @@
-Ce que le parser doit produire : 
+Ce que le parser doit produire :
 // Une commande simple
 typedef struct s_cmd
 {
@@ -39,7 +39,7 @@ Vous mélangez parsing et exécution dans la même logique. Le parser ne doit pa
 Architecture correcte d'un parser de minishell
 Le parser a un seul rôle : transformer les tokens du lexer en un AST (Abstract Syntax Tree) ou au minimum une liste de commandes structurées.
 LEXER  →  tokens plats
-PARSER →  structure hiérarchique (AST / cmd_list)  
+PARSER →  structure hiérarchique (AST / cmd_list)
 EXEC   →  interprète la structure
 
 Ce que le parser doit produire
@@ -111,3 +111,13 @@ cat << STOP   →  heredoc_del = "STOP"
 cat << EOF    →  heredoc_del = "EOF"
 cat << FIN    →  heredoc_del = "FIN"
 C'est essentiellement un infile mais dont le contenu vient du clavier plutôt que d'un fichier sur le disque
+-------------------------------------------------------------------------
+Wildcard automatique :
+wildcard prend tous les .c de chaque dossier automatiquement
+— tu n'as plus à penser à mettre à jour SRC quand tu crées un nouveau fichier.
+
+SRC = $(wildcard src/*.c) \
+      $(wildcard src/builtins/*.c) \
+      $(wildcard src/parser/*.c) \
+      $(wildcard src/executor/*.c) \
+      $(wildcard src/lexer_and_readline/*.c)

@@ -86,7 +86,7 @@ char				*ft_readline(void);
 void				ft_add_history(char *line);
 
 //parser
-t_cmd				*parse(t_tokens *token);
+t_cmd				*parse(t_tokens *head);
 	//parser_utils
 int t_word_count(t_tokens *head);
 //signals
