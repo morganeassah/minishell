@@ -12,3 +12,7 @@ void	free_tokens(t_tokens *head)
 		head = tmp;
 	}
 }
+int	is_builtin(char *s)
+{
+
+}

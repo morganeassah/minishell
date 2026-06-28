@@ -25,3 +25,22 @@ Quand ton OS libère de la mémoire d'un processus, il ne l'efface pas — il la
 Concrètement, imagine que cette zone mémoire a servi à stocker une string "toto" dans un processus précédent. Ton malloc te rend cette zone, et next_cmd->infile vaut maintenant l'adresse de "toto" — sans que tu aies rien fait.
 C'est pour ça que bzero existe — pour remettre tout à zéro et partir sur une base propre.
 ------------------------------------------------------------------------------
+
+executor :
+1. Parcourir la liste de cmds
+2. Pour chaque cmd : gérer les redirections (dup2)
+3. Si builtin → exécuter directement (certains builtins ne forkent pas : cd, export, unset, exit)
+4. Sinon → fork() → résoudre PATH → execve()
+5. Waitpid sur tous les processus enfants
+6. Récupérer le exit status ($?)
+
+*fork : fork()
+C'est un appel système qui duplique le processus actuel.
+Quand tu appelles fork(), le système crée un processus enfant
+qui est une copie quasi-identique du parent — même mémoire, même code, même variables
+— mais avec un PID différent.
+
+Pourquoi en a-t-on besoin dans minishell ?
+Quand tu fais execve() pour lancer une commande externe (genre ls, cat...),
+execve remplace complètement le processus courant par le programme appelé.
+Si tu l'appelles directement dans ton shell, ton shell disparaît.

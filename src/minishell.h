@@ -63,7 +63,9 @@ typedef struct s_shell
 char				**my_copy_env(char **envp);
 int	my_env(t_shell *shell);
 //executor
-
+handle_redirections (t_cmd *cmd);
+exec_builtin(t_cmd *cmd, t_shell *shell);
+exec_external (t_cmd *cmd, t_shell *shell);
 //expansion
 
 //lexer
@@ -102,5 +104,6 @@ int						find_quote_end(t_lexer *lexer);
 //utils2.c
 
 void					free_tokens(t_tokens *head);
+int	is_builtin(char *s);
 
 #endif
