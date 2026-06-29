@@ -10,6 +10,8 @@
 # include <stdio.h>
 # include <readline/readline.h>
 # include <readline/history.h>
+# include <dirent.h>
+# include <errno.h>
 
 typedef enum e_tokens_types
 {
@@ -61,11 +63,18 @@ typedef struct s_shell
 //builtins
 	//env.c
 char				**my_copy_env(char **envp);
-int	my_env(t_shell *shell);
-//executor
+int					my_env(t_shell *shell);
+
+// cd.c
+char				*env_val(char *home);
+char 				*find_home(t_shell *shell);
+int					ft_cd(char *path, t_shell *shell);
+
+/*executor
 handle_redirections (t_cmd *cmd);
 exec_builtin(t_cmd *cmd, t_shell *shell);
 exec_external (t_cmd *cmd, t_shell *shell);
+*/
 //expansion
 
 //lexer

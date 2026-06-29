@@ -8,7 +8,7 @@ executor :
 4. Sinon → fork() → résoudre PATH → execve()
 5. Waitpid sur tous les processus enfants
 6. Récupérer le exit status ($?)
-*/
+
 
 int	executor(t_cmd *cmd, t_shell *shell)
 {
@@ -17,3 +17,4 @@ int	executor(t_cmd *cmd, t_shell *shell)
 		return (exec_builtin(cmd, shell));
 	return (exec_external(cmd, shell)); // fork + execve
 }
+*/
