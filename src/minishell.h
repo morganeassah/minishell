@@ -66,6 +66,7 @@ char				**my_copy_env(char **envp);
 int					ft_env(t_shell *shell);
 
 // cd.c
+char				*handle_tilde(char *path);
 char				*env_val(char *home);
 char 				*find_home(t_shell *shell);
 int					ft_cd(char *path, t_shell *shell);

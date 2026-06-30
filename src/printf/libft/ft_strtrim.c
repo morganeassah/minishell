@@ -67,8 +67,8 @@ char	*ft_strtrim(char const *s1, char const *set)
 
 /*int    main(void)
 {
-    char    *s1 = "AAAAAAAAAHello worldEEEEEEEEEEEEEEEEEEEEE";
-    char    *set = "AE";
+    char    *s1 = "~/home/pute";
+    char    *set = "~/";
 
     printf("%s\n", ft_strtrim(s1, set));
     return (0);

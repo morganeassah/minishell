@@ -1,5 +1,14 @@
 #include "../minishell.h"
 
+char	*handle_tilde(char *path)
+{
+	char	*new;
+
+	new = ft_strdup(path);
+	new = ft_strtrim(path, "~");
+	return (new);
+}
+
 char	*env_val(char *home)
 {
 	int	i;
@@ -30,10 +39,11 @@ char *find_home(t_shell *shell)
 	char	*home;
 
 	i = 0;
+	home = NULL;
 	while (shell->env[i])
 	{
-		if (ft_strcmp(shell->env[i], "HOME=") == 0)
-			home = shell->env[i];
+		if (ft_strncmp(shell->env[i], "HOME=", 5) == 0)
+			home = ft_strdup(shell->env[i]);
 		i++;
 	}
 	return (home);
@@ -41,15 +51,37 @@ char *find_home(t_shell *shell)
 
 int	ft_cd(char *path, t_shell *shell)
 {
+	char	*new;
 	char	*home;
-	if (path == NULL)
+	char	*home_2;
+	char	*trimmed;
+
+	// si entrée = cd
+	if (path == NULL || (ft_strlen(path) == 1 && path[0] == '~'))
 	{
 		home = find_home(shell);
-		path = env_val(home);
+		new = env_val(home);
+		free(home);
 	}
-	if (chdir(path) == 0)
+	else if (path[0] == '~')
+	{
+		home = find_home(shell);
+		home_2 = env_val(home);
+		trimmed = handle_tilde(path);
+		new = ft_strjoin(home_2, trimmed);
+		free(home);
+		free(home_2);
+		free(trimmed);
+	}
+	else
+		new = ft_strdup(path);
+	if (chdir(new) == 0)
+	{
+		free(new);
 		return (0);
+	}
 	perror("cd");
+	free(new);
 	return (1);
 }
 
@@ -59,20 +91,4 @@ cd .. fait reculer d'un cran
 cd path : va dans le répertoire mentionné directement accessible
 cd ~ / cd : home
 cd ~/path : va au répertoire mentionné sans besoin d'accès direct
-
-étape 1)
-
-- faire une fonction ls pour vérifier si le chemin existe bien
-	-> chaque élément du dossier séparé par un espace
-
-étapre 2)
-
-- root
-- chemin précédent
-
-étape 3)
-
-utilisation ls
-
-- chemin suivant + vérif
-- chemin complet avec chaque vérif */
+*/
