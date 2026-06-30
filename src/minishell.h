@@ -63,7 +63,7 @@ typedef struct s_shell
 //builtins
 	//env.c
 char				**my_copy_env(char **envp);
-int					my_env(t_shell *shell);
+int					ft_env(t_shell *shell);
 
 // cd.c
 char				*env_val(char *home);
@@ -72,8 +72,8 @@ int					ft_cd(char *path, t_shell *shell);
 
 /*executor
 handle_redirections (t_cmd *cmd);
-exec_builtin(t_cmd *cmd, t_shell *shell);
 exec_external (t_cmd *cmd, t_shell *shell);
+exec_builtin(t_cmd *cmd, t_shell *shell);
 */
 //expansion
 

@@ -50,7 +50,7 @@ size_t	ft_strlcat(char *dst, const char *src, size_t siz);
 char    *ft_selected_cpy(const char *src, int start, int end);
 char	*ft_strcpy(char *dst, char *src);
 int		ft_strlen(const char *str);
-int		ft_strncmp(const char *s1, const char *s2, size_t n);
+int	ft_strcmp(const char *s1, const char *s2);
 char	*ft_strnstr(const char *big, const char *little, size_t len);
 char	*ft_strrchr(const char *s, int c);
 int		ft_tolower(int c);

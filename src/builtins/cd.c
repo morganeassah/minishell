@@ -32,7 +32,7 @@ char *find_home(t_shell *shell)
 	i = 0;
 	while (shell->env[i])
 	{
-		if (ft_strncmp(shell->env[i], "HOME=", 4) == 0)
+		if (ft_strcmp(shell->env[i], "HOME=") == 0)
 			home = shell->env[i];
 		i++;
 	}

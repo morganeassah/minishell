@@ -20,7 +20,7 @@ char	**my_copy_env(char **envp)
 	return (env);
 }
 
-int	my_env(t_shell *shell)
+int	ft_env(t_shell *shell)
 {
 	int	i;
 
