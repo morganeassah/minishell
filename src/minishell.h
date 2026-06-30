@@ -86,9 +86,8 @@ t_tokens			*lexer(char *line);
 
 	//lexer_utils
 
-char				*consume_word(t_lexer *lexer);
+char				*consume_tokens(t_lexer *lexer);
 char				*consume_operator(t_lexer *lexer, t_tokens_types *type);
-char				*consume_quote(t_lexer *lexer);
 void				print_tokens(t_tokens *head);
 
 	//readline.c

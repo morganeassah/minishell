@@ -43,7 +43,7 @@ void	add_back_token(t_tokens **head, t_tokens *new)
 	new->prev = current; //ancien dernier : avant dernier
 	new->next = NULL; //prochain pas encore existant : NULL
 }
-
+//N'oublie pas la gestion d'erreur plus tard dans les edges cases
 t_tokens	*lexer(char *line)
 {
 	t_lexer			lexer; // plus simple pour naviguer
@@ -66,18 +66,7 @@ t_tokens	*lexer(char *line)
 			lexer.pos++;
 			continue ;
 		}
-//3.Cas quote
-		if (line[lexer.pos] == 34 || line[lexer.pos] == 39)
-		{
-			value = consume_quote(&lexer);
-			if(!value)
-				return (free_tokens(head), NULL);
-			token = create_token(value, T_WORD);
-			add_back_token(&head, token);
-			free(value);
-			continue ;
-		}
-//4.Cas speciaux
+//3.Cas speciaux
 		if(is_special_operator(line[lexer.pos]))
 		{
 			value = consume_operator(&lexer, &type);
@@ -88,11 +77,14 @@ t_tokens	*lexer(char *line)
 			free(value);
 			continue ;
 		}
-//5.Cas normaux /fourre-tout
-		value = consume_word(&lexer);
-		token = create_token(value, T_WORD);
+//4.Cas quote/Word
+		value = consume_tokens(&lexer);
+		if(!value)
+			return (free_tokens(head), NULL);
+		token = create_token (value, T_WORD);
 		add_back_token(&head, token);
 		free(value);
+		continue;
 	}
 	return (head);
 }

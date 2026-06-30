@@ -40,7 +40,7 @@ SRCS2    = ft_isalpha.c \
 	ft_putendl_fd.c \
 	ft_strchr.c \
 	ft_strrchr.c \
-	ft_strncmp.c \
+	ft_strcmp.c \
 	ft_substr.c \
 	ft_strlcat.c \
 
@@ -50,7 +50,7 @@ OBJS    = $(SRCS1:.c=.o)
 OBJS_LIBFT    = $(SRCS3:.c=.o)
 
 # Règle par défaut : construire libftprintf.a
-all: $(NAME) 
+all: $(NAME)
 
 # Créer l'archive libftprintf.a
 $(NAME): $(OBJS) $(OBJS_LIBFT)
