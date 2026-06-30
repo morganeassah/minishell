@@ -44,3 +44,10 @@ Pourquoi en a-t-on besoin dans minishell ?
 Quand tu fais execve() pour lancer une commande externe (genre ls, cat...),
 execve remplace complètement le processus courant par le programme appelé.
 Si tu l'appelles directement dans ton shell, ton shell disparaît.
+------------------------------------------------------
+executor :
+1)int executor : dispatcher
+2)is builtin ->exec_builtins
+3)exec_external : need find_path
+					->1. '/' (dans argv[0]) tester avec acces()
+					->2. chercher dans chaque dossier de PATH (argv[0] est un nom simple)
