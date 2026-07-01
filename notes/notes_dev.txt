@@ -121,3 +121,26 @@ SRC = $(wildcard src/*.c) \
       $(wildcard src/parser/*.c) \
       $(wildcard src/executor/*.c) \
       $(wildcard src/lexer_and_readline/*.c)
+-------------------------------------------------
+Imagine que les file descriptors sont des prises électriques numérotées dans ton processus.
+
+La prise 0 = stdin (le clavier par défaut)
+La prise 1 = stdout (le terminal par défaut)
+La prise 2 = stderr
+
+
+Quand tu fais open("infile", O_RDONLY), le système te donne une nouvelle prise, par exemple la numéro 5, qui est branchée sur ton fichier.
+fd 0 → clavier
+fd 1 → terminal
+fd 5 → infile      ← open() t'a donné ça
+Le problème : quand execve lance cat, cat lit toujours sur la prise 0 (stdin). Il ne sait pas que la prise 5 existe. Donc il continue à lire depuis le clavier, pas depuis ton fichier.
+
+dup2(5, 0) dit au système : "branche la prise 0 sur la même chose que la prise 5".
+fd 0 → infile      ← maintenant stdin pointe vers le fichier
+fd 1 → terminal
+fd 5 → infile      ← fd original, plus besoin de lui
+Maintenant quand cat lit sur la prise 0, il lit depuis infile — sans même le savoir. C'est ça la redirection.
+Et ensuite close(5) parce que tu as deux prises branchées sur le même fichier et tu n'as besoin que de la prise 0.
+
+Résumé en une ligne : open crée une nouvelle prise vers le fichier, dup2 déplace cette connexion sur la prise 0 ou 1 que la commande va utiliser, close ferme la prise devenue inutile.
+en gros : j'ai 3 fd de base : 1.user 2.terminal 3.error et après je dois dire sur cette nouvelle prise(le fd) fait ceci via dup ?Presqu

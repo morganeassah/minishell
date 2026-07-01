@@ -17,9 +17,9 @@ typedef enum e_tokens_types
 {
 	T_WORD, // WORD = tout ce qui est texte, on décidera après que c'est un cmd
 	T_PIPE,
-	T_REDIR_IN,// <
-	T_REDIR_OUT,// >
-	T_APPEND,// >>
+	T_REDIR_IN,// < Redirige l'entrée depuis un fichier // comme si que j'écrivais sur le terminal mais depuis le txt du fichier
+	T_REDIR_OUT,// > Redirige la sortie vers un fichier (écrase le fichier)
+	T_APPEND,// >> Redirige la sortie vers un fichier (ajoute à la fin)
 	T_HEREDOC,// <<
 	T_EOF
 }	t_tokens_types;
@@ -37,11 +37,6 @@ typedef struct s_lexer
 	char		*	line;
 	int				pos;
 }	t_lexer;
-
-typedef struct s_redir
-{
-
-}	t_redir;
 
 typedef struct s_cmd
 {

@@ -1,5 +1,40 @@
 #include "../minishell.h"
 
+//Ici faut que tu vérifies les flags pour le open; t'as une spé d'autorisation à faire
+int	handle_redirections(t_cmd *cmd)
+{
+	int	fd;
+
+	if(cmd->infile)
+	{
+		fd = open(cmd->infile, O_RDONLY); //fd == 0
+		if(fd == -1)
+			return (-1);
+		dup2(fd, 0);
+		close(fd);
+	}
+	if(cmd->outfile)
+	{
+		if(cmd->append == 1) //(ecrase, n'append pas)
+		{
+			fd = open(cmd->outfile, O_WRONLY | O_CREAT | O_TRUNC);
+			if(fd == -1)
+				return (-1);
+			dup2(fd, 1);
+			close(fd);
+		}
+		else if(cmd->append == 2)//append
+		{
+			fd = open(cmd->outfile, O_WRONLY | O_CREAT | O_APPEND);
+			if(fd == -1)
+				return (-1);
+			dup2(fd, 1);
+			close(fd);
+		}
+	}
+	/*cas heredoc pour plus tard*/
+	return (0);
+}
 /*
 executor :
 1. Parcourir la liste de cmds
