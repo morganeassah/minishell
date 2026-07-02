@@ -72,8 +72,15 @@ int					ft_pwd(void);
 
 //echo.c
 char				*find_path(char *path, t_shell *shell);
-char				*handle_dollar(char **path);
+void				handle_n(char **str);
 int					ft_echo(char **str, t_shell *shell);
+
+//exit.c
+int					is_numeric(char *str);
+int					ft_exit(char **argv);
+
+//export.c
+//unset.c
 
 //executor
 int					handle_redirections(t_cmd *cmd);
