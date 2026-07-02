@@ -11,9 +11,9 @@ char	*handle_tilde(char *path)
 
 char	*env_val(char *path)
 {
-	int	i;
-	int	j;
-	int	len;
+	int		i;
+	int		j;
+	int		len;
 	char	*new;
 
 	i = 0;
@@ -33,9 +33,9 @@ char	*env_val(char *path)
 	return (new);
 }
 
-char *find_home(t_shell *shell)
+char	*find_home(t_shell *shell)
 {
-	int	i;
+	int		i;
 	char	*home;
 
 	i = 0;

@@ -9,6 +9,6 @@ int	ft_pwd(void)
 		printf("%s\n", cwd);
 		return (0);
 	}
-		perror("pwd");
-		return (1);
+	perror("pwd");
+	return (1);
 }

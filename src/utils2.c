@@ -32,7 +32,7 @@ int	is_builtin(char *s)
 	builtins[7] = NULL;
 	while (builtins[i])
 	{
-		if (ft_strcmp(s,builtins[i]) == 0)
+		if (ft_strcmp(s, builtins[i]) == 0)
 			return (free(builtins), 1);
 		i++;
 	}
@@ -46,6 +46,7 @@ Tester ce chemin avec access(chemin, X_OK) — ça vérifie existence + droit d'
 Premier qui matche → c'est le chemin que tu passes à execve.
 Si tu arrives au bout de la liste sans rien trouver → command not found.
 */
+
 char	*find_cmd_pathvalue(t_shell *shell)
 {
 	int		i;
@@ -58,7 +59,7 @@ char	*find_cmd_pathvalue(t_shell *shell)
 		if (ft_strncmp(shell->env[i], "PATH=", 5) == 0)
 		{
 			cmd_path = ft_strdup(shell->env[i] + 5);//pas dup le path=
-			break;
+			break ;
 		}
 		i++;
 	}
@@ -77,5 +78,4 @@ char	**find_cmd_path(char *PATH)
 //maintenant il me reste à tester tous les cmd path possibles et ensuite une fois access(ok) à exec_external
 char	*access_path(char **dirs)
 {
-
 }

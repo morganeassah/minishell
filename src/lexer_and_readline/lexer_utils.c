@@ -25,7 +25,7 @@ char	*consume_tokens(t_lexer *lexer)
 	int		end;
 // Les espaces hors quotes sont gérés par le lexer !!
 	result = ft_strdup("");//malloc pas casse couille
-	while(lexer->line[lexer->pos]
+	while (lexer->line[lexer->pos]
 		&& !is_space(lexer->line[lexer->pos])
 		&& !is_special_operator(lexer->line[lexer->pos]))
 	{
@@ -56,9 +56,9 @@ char	*consume_tokens(t_lexer *lexer)
 		free(result);
 		free(piece);
 		result = tmp;
-		}
-		return (result);
 	}
+	return (result);
+}
 
 void	print_tokens(t_tokens *head)
 {

@@ -40,39 +40,45 @@ typedef struct s_lexer
 
 typedef struct s_cmd
 {
-    char            **argv;       // ["ls", "-la", "/tmp", NULL] :  il contient la commande ET tous ses arguments, c'est un tableau complet.
-    char            *infile;      // < infile ; fichier de réception du  <
-    char            *outfile;     // > outfile;  fichier de réception du >
-    int             append;       // >> (1) ou > (0) : boolean 1 = écrase 2 = append
-    char            *heredoc_del; // << DELIM
-    struct s_cmd    *next;        // pipe suivant
-}   t_cmd;
+	char			**argv;// ["ls", "-la", "/tmp", NULL] :  il contient la commande ET tous ses arguments, c'est un tableau complet.
+	char			*infile;// < infile ; fichier de réception du  <
+	char			*outfile;// > outfile;  fichier de réception du >
+	int				append;// >> (1) ou > (0) : boolean 1 = écrase 2 = append
+	char			*heredoc_del;// << DELIM
+	struct s_cmd	*next;// pipe suivant
+}	t_cmd;
 
 typedef struct s_shell
 {
-	char			**env;
-	t_cmd			*cmd;
-	int				exit_code;
+	char	**env;
+	t_cmd	*cmd;
+	int		exit_code;
 }	t_shell;
 
 //builtins
-	//env.c
+
+//env.c
 char				**my_copy_env(char **envp);
 int					ft_env(t_shell *shell);
 
 // cd.c
 char				*handle_tilde(char *path);
 char				*env_val(char *home);
-char 				*find_home(t_shell *shell);
+char				*find_home(t_shell *shell);
 int					ft_cd(char *path, t_shell *shell);
 
 //pwd.c
-int	ft_pwd(void);
+int					ft_pwd(void);
+
+//echo.c
+char				*find_path(char *path, t_shell *shell);
+char				*handle_dollar(char **path);
+int					ft_echo(char **str, t_shell *shell);
 
 //executor
 int					handle_redirections(t_cmd *cmd);
 //int				exec_external (t_cmd *cmd, t_shell *shell);
-int 				exec_builtin(t_cmd *cmd, t_shell *shell);
+int					exec_builtin(t_cmd *cmd, t_shell *shell);
 
 //expansion
 
@@ -115,6 +121,5 @@ int					is_builtin(char *s);
 char				*find_cmd_pathvalue(t_shell *shell);
 char				**find_cmd_path(char *PATH);
 char				*access_path(char **dirs);
-
 
 #endif

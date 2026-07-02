@@ -33,7 +33,7 @@ char	*find_path(char *path, t_shell *shell)
 	return (new);
 }
 
-char	*handle_$(char **path)
+char	*handle_dollar(char **path)
 {
 	int	i;
 	char	*final_path;

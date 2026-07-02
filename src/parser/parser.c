@@ -34,18 +34,16 @@ Les erreurs syntaxiques que le parser gère
 "ls --zzzz"     // invalid option     → ls lui-même
 "cat nofile"    // No such file       → executor
 */
-
-
 t_cmd	*parse(t_tokens *head)
 {
 	//il faudra init cmd
-    t_cmd	*cmd;
-	t_cmd	*next_cmd;
-	t_cmd	*head_cmd;
-	int		i;
+	t_cmd		*cmd;
+	t_cmd		*next_cmd;
+	t_cmd		*head_cmd;
+	int			i;
 	t_tokens	*current;
 
-	if(!head)
+	if (!head)
 		return (NULL);
 	//1.Relier les tokens dans argv via token->next (le argv est dans la struct cmd)
 		//a. allouer d'avance la place pour arg-> ft_t_word_count (on ignore les redirs et les op spés)
@@ -58,7 +56,7 @@ t_cmd	*parse(t_tokens *head)
 	while (current)
 	{
 		//Il faut que tu rajoutes les gestions d'erreurs de syntaxe (après executor reviens là)
-		if(current->type == T_WORD)
+		if (current->type == T_WORD)
 		{
 			cmd->argv[i] = ft_strdup(current->value);
 			i++;
@@ -69,7 +67,7 @@ t_cmd	*parse(t_tokens *head)
 			current = current->next;
 		}
 		//faudra skip le word pour pas le copier en plus
-		else if((current->type == T_REDIR_OUT && current->next->type == T_WORD))
+		else if ((current->type == T_REDIR_OUT && current->next->type == T_WORD))
 		{
 			cmd->outfile = current->next->value;
 			current = current->next;
@@ -80,7 +78,7 @@ t_cmd	*parse(t_tokens *head)
 			cmd->append = 1;
 			current = current->next;
 		}
-		else if(current->type == T_PIPE)
+		else if (current->type == T_PIPE)
 		{
 			cmd->argv[i] = NULL;
 			next_cmd = malloc(sizeof(t_cmd));
@@ -94,5 +92,5 @@ t_cmd	*parse(t_tokens *head)
 	}
 	cmd->argv[i] = NULL;
 	return (head_cmd);
-} //REVIENS POUR L'HEREDOC APRES EXECUTOR
-
+}
+//REVIENS POUR L'HEREDOC APRES EXECUTOR

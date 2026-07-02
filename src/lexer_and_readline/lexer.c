@@ -55,7 +55,6 @@ t_tokens	*lexer(char *line)
 	lexer.line = line;
 	lexer.pos = 0;
 	head = NULL;
-
 //début tokenization
 //1. boucle
 	while (line[lexer.pos])
@@ -67,10 +66,10 @@ t_tokens	*lexer(char *line)
 			continue ;
 		}
 //3.Cas speciaux
-		if(is_special_operator(line[lexer.pos]))
+		if (is_special_operator(line[lexer.pos]))
 		{
 			value = consume_operator(&lexer, &type);
-			if(!value)
+			if (!value)
 				return (free_tokens(head), NULL);
 			token = create_token(value, type);
 			add_back_token(&head, token);
@@ -79,12 +78,12 @@ t_tokens	*lexer(char *line)
 		}
 //4.Cas quote/Word
 		value = consume_tokens(&lexer);
-		if(!value)
+		if (!value)
 			return (free_tokens(head), NULL);
 		token = create_token (value, T_WORD);
 		add_back_token(&head, token);
 		free(value);
-		continue;
+		continue ;
 	}
 	return (head);
 }
