@@ -14,18 +14,25 @@ int	is_numeric(char *str)
 	return (1);
 }
 
-void	ft_exit(char **argv)
+int	ft_exit(char **argv)
 {
-		if (argv[1] == NULL)
-		{
-			exit(EXIT_SUCCESS);
-		}
-		else if (!is_numeric(argv[1]))
-		{
-			write(2, "numeric argument required",
-				ft_strlen("numeric argument required"));
-			exit(EXIT_FAILURE);
-		}
-		else
-			exit(ft_atoi(argv[1]));
+	if (argv[2])
+	{
+		write(2, "-bash: exit: too many arguments\n",
+			ft_strlen("-bash: exit: too many arguments\n"));
+		return (1);
+	}
+	if (argv[1] == NULL)
+	{
+		exit(EXIT_SUCCESS);
+	}
+	else if (!is_numeric(argv[1]))
+	{
+		write(2, "-bash: exit: numeric argument required\n",
+			ft_strlen("-bash: exit: numeric argument required\n"));
+		exit(EXIT_FAILURE);
+	}
+	else
+		exit(ft_atoi(argv[1]));
+	return (0);
 }
