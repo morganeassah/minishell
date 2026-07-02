@@ -9,7 +9,7 @@ char	*handle_tilde(char *path)
 	return (new);
 }
 
-char	*env_val(char *home)
+char	*env_val(char *path)
 {
 	int	i;
 	int	j;
@@ -17,15 +17,15 @@ char	*env_val(char *home)
 	char	*new;
 
 	i = 0;
-	while (home[i] != '=')
+	while (path[i] != '=')
 		i++;
 	i++;
 	len = ft_strlen(home) - i;
 	new = malloc (sizeof(char) * len + 1);
 	j = 0;
-	while (home[i])
+	while (path[i])
 	{
-		new[j] = home[i];
+		new[j] = path[i];
 		i++;
 		j++;
 	}

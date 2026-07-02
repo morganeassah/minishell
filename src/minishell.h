@@ -66,6 +66,10 @@ char				*env_val(char *home);
 char 				*find_home(t_shell *shell);
 int					ft_cd(char *path, t_shell *shell);
 
+//pwd.c
+
+int	ft_pwd(void);
+
 /*executor
 handle_redirections (t_cmd *cmd);
 exec_external (t_cmd *cmd, t_shell *shell);
