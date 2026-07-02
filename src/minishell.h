@@ -34,7 +34,7 @@ typedef struct s_tokens
 
 typedef struct s_lexer
 {
-	char		*	line;
+	char			*line;
 	int				pos;
 }	t_lexer;
 
@@ -67,14 +67,13 @@ char 				*find_home(t_shell *shell);
 int					ft_cd(char *path, t_shell *shell);
 
 //pwd.c
-
 int	ft_pwd(void);
 
-/*executor
-handle_redirections (t_cmd *cmd);
-exec_external (t_cmd *cmd, t_shell *shell);
-exec_builtin(t_cmd *cmd, t_shell *shell);
-*/
+//executor
+int					handle_redirections(t_cmd *cmd);
+//int				exec_external (t_cmd *cmd, t_shell *shell);
+int 				exec_builtin(t_cmd *cmd, t_shell *shell);
+
 //expansion
 
 //lexer
@@ -98,20 +97,24 @@ void				ft_add_history(char *line);
 //parser
 t_cmd				*parse(t_tokens *head);
 	//parser_utils
-int t_word_count(t_tokens *head);
+int					t_word_count(t_tokens *head);
 //signals
 
 //main.c
 
 //utils.c
-int						is_special_operator(char c);
-t_tokens_types			get_operator_type(t_lexer *lexer);
-int						is_space(char c);
-int						find_quote_end(t_lexer *lexer);
+int					is_special_operator(char c);
+t_tokens_types		get_operator_type(t_lexer *lexer);
+int					is_space(char c);
+int					find_quote_end(t_lexer *lexer);
 
 //utils2.c
 
-void					free_tokens(t_tokens *head);
-int	is_builtin(char *s);
+void				free_tokens(t_tokens *head);
+int					is_builtin(char *s);
+char				*find_cmd_pathvalue(t_shell *shell);
+char				**find_cmd_path(char *PATH);
+char				*access_path(char **dirs);
+
 
 #endif

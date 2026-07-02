@@ -36,7 +36,7 @@ char	*find_path(char *path, t_shell *shell)
 char	*handle_$(char **path)
 {
 	int	i;
-	char	*final_path
+	char	*final_path;
 	char	*trimmed;
 	char	*full_path;
 

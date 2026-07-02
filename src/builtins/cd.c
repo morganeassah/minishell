@@ -20,7 +20,7 @@ char	*env_val(char *path)
 	while (path[i] != '=')
 		i++;
 	i++;
-	len = ft_strlen(home) - i;
+	len = ft_strlen(path) - i;
 	new = malloc (sizeof(char) * len + 1);
 	j = 0;
 	while (path[i])

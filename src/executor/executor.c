@@ -1,50 +1,5 @@
 #include "../minishell.h"
 
-//Ici faut que tu vérifies les flags pour le open; t'as une spé d'autorisation à faire
-int	handle_redirections(t_cmd *cmd)
-{
-	int	fd;
-
-	if(cmd->infile)
-	{
-		fd = open(cmd->infile, O_RDONLY); //fd == 0
-		if(fd == -1)
-			return (-1);
-		dup2(fd, 0);
-		close(fd);
-	}
-	if(cmd->outfile)
-	{
-		if(cmd->append == 1) //(ecrase, n'append pas)
-		{
-			fd = open(cmd->outfile, O_WRONLY | O_CREAT | O_TRUNC);
-			if(fd == -1)
-				return (-1);
-			dup2(fd, 1);
-			close(fd);
-		}
-		else if(cmd->append == 2)//append
-		{
-			fd = open(cmd->outfile, O_WRONLY | O_CREAT | O_APPEND);
-			if(fd == -1)
-				return (-1);
-			dup2(fd, 1);
-			close(fd);
-		}
-	}
-	/*cas heredoc pour plus tard*/
-	return (0);
-}
-/*
-executor :
-1. Parcourir la liste de cmds
-2. Pour chaque cmd : gérer les redirections
-3. Si builtin → exécuter directement (certains builtins ne forkent pas : cd, export, unset, exit)
-4. Sinon → fork() → résoudre PATH → execve()
-5. Waitpid sur tous les processus enfants
-6. Récupérer le exit status ($?)
-*/
-/*
 int 	exec_builtin(t_cmd *cmd, t_shell *shell)
 {
 	//Vérifie bien plus tard les args des fts
@@ -64,6 +19,15 @@ int 	exec_builtin(t_cmd *cmd, t_shell *shell)
 		return (builtin_unset(cmd, shell));
 	return (1);
 }
+//dans linux which type pour trouver le path d'une commande external
+//1.find path (résolution du chemin : /, split path etc...)
+//2.enfant process qui gère les fd's le parent gère le waitpid sur le bon pid (toute la logique de redir se fait après le fork)
+//3.execve ne return jamais s'il réussit
+//4. codes de retour: 127 = commande introuvable, 126 = trouvée mais pas exécutable,si le process se termine par un signal (WIFSIGNALED), le code de retour attendu par bash est 128 + numéro du signal, sinon WEXITSTATUS classique
+int		exec_external(t_cmd *cmd, t_shell *shell)
+{
+
+}
 
 int		executor(t_cmd *cmd, t_shell *shell)
 {
@@ -72,4 +36,3 @@ int		executor(t_cmd *cmd, t_shell *shell)
 		return (exec_builtin(cmd, shell));
 	return (exec_external(cmd, shell)); // fork + execve
 }
-*/
