@@ -51,3 +51,4 @@ char	*access_path(char **dirs, char *cmd)
 	free_tab(dirs);
 	return (NULL); //gère l'erreur
 }
+

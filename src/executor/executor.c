@@ -27,6 +27,14 @@ int	exec_builtin(t_cmd *cmd, t_shell *shell)
 
 int	exec_external(t_cmd *cmd, t_shell *shell)
 {
+	char	*PATH;
+	char	*dirs;
+
+	PATH = find_cmd_pathvalue(shell);
+	dirs = find_cmd_path(PATH);
+	PATH = access_path(dirs, cmd);
+	if(!PATH)
+		return (1);
 
 }
 

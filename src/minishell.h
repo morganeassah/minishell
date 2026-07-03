@@ -84,9 +84,12 @@ int					ft_exit(char **argv);
 
 //executor
 int					handle_redirections(t_cmd *cmd);
-//int				exec_external (t_cmd *cmd, t_shell *shell);
+int					exec_external (t_cmd *cmd, t_shell *shell);
 int					exec_builtin(t_cmd *cmd, t_shell *shell);
-
+	//executor_utils.c
+char				*find_cmd_pathvalue(t_shell *shell);
+char				**find_cmd_path(char *PATH);
+char				*access_path(char **dirs, char *cmd);
 //expansion
 
 //lexer
@@ -124,9 +127,7 @@ int					find_quote_end(t_lexer *lexer);
 //utils2.c
 
 void				free_tokens(t_tokens *head);
+void				free_tab(char **tab);
 int					is_builtin(char *s);
-char				*find_cmd_pathvalue(t_shell *shell);
-char				**find_cmd_path(char *PATH);
-char				*access_path(char **dirs);
 
 #endif
