@@ -27,6 +27,7 @@ int	exec_builtin(t_cmd *cmd, t_shell *shell)
 
 int	exec_external(t_cmd *cmd, t_shell *shell)
 {
+
 }
 
 int	executor(t_cmd *cmd, t_shell *shell)
