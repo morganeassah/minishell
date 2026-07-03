@@ -28,16 +28,36 @@ int	exec_builtin(t_cmd *cmd, t_shell *shell)
 int	exec_external(t_cmd *cmd, t_shell *shell)
 {
 	char	*PATH;
-	char	*dirs;
+	char	*PATH_VALUE;
+	char	**dirs;
+	pid_t	child;
 
-	PATH = find_cmd_pathvalue(shell);
-	dirs = find_cmd_path(PATH);
-	PATH = access_path(dirs, cmd);
+	PATH_VALUE = find_cmd_pathvalue(shell);
+	dirs = find_cmd_path(PATH_VALUE);
+	PATH = access_path(dirs, shell->cmd->argv[0]);
 	if(!PATH)
-		return (1);
+		return (1);//return code selon w_exit shell
+	//child
+		//1. fork
+	child = fork();
+	if(child < 0)
+		return (1); ////return code selon w_exit shell
+	//2.execve
+	else if (child == 0)
+	{
+		if(handle_redirections(cmd) == -1)
+			exit(1); //gère l'exit plus tard
+		if(execve(PATH, cmd->argv, shell->env))
+			exit(1); //gère l'exit plus tard
+	}
+	else
+	{
+	//Parent
+	//3.waitpid
 
+	//4.free path
+	}
 }
-
 int	executor(t_cmd *cmd, t_shell *shell)
 {
 	handle_redirections(cmd);// ouvre les fichiers, dup2

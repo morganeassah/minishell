@@ -1,5 +1,6 @@
 #include "../minishell.h"
 
+//faudra que tu gères plus tard le cas où la commande contient un / ; ex ./a.out
 char	*find_cmd_pathvalue(t_shell *shell)
 {
 	int		i;

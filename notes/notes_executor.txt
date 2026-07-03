@@ -1,0 +1,26 @@
+fork : pid_t fork(void);
+fork() crée un nouveau processus en dupliquant le processus appelant. Le nouveau processus, que l'on appelle processus fils,
+est la copie exacte du processus appelant, que l'on appelle processus père ou parent, avec les exceptions suivantes :
+
+1.Le fils a son propre identifiant de processus (PID).
+2.Le PPID (Parent Process ID) du fils est identique au PID du parent.
+3.L'ensemble des signaux en attente dans le fils est initialement vide
+
+Le fils hérite d'une copie de l'ensemble des descripteurs de fichier ouverts du parent.
+Chaque descripteur de fichier du fils fait référence à la même description de fichier ouvert
+----------------
+
+waitpid : pid_t waitpid(pid_t pid, int *status, int options);
+Tous ces appels système sont utilisés pour attendre le changement d'état du fils d'un processus appelant,
+et pour obtenir des informations sur le fils dont l'état a changé. Un changement d'état peut être :
+1.le fils est terminé
+2. le fils a été interrompu par un signal
+3. ou le fils a été relancé par un signal.
+Dans le cas de la fin d'un processus, la réalisation d'un wait() permet au système de libérer les ressources associées au fils
+-----------------
+
+execve : int execve(const char *fichier, char *const argv[], char *const envp[]);
+execve() exécute le programme correspondant au fichier. Celui-ci doit être un exécutable binaire ou bien un script
+En cas de réussite, execve() ne revient pas à l'appelant, et les segments de texte, de données (« data » et « bss »),
+ainsi que la pile du processus appelant sont remplacés par ceux du programme chargé.
+-----------------
