@@ -52,7 +52,7 @@ typedef struct s_shell
 {
 	char	**env;
 	t_cmd	*cmd;
-	int		exit_code;
+	int		exit_status;
 }	t_shell;
 
 //builtins

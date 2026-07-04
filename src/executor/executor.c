@@ -27,6 +27,7 @@ int	exec_builtin(t_cmd *cmd, t_shell *shell)
 
 int	exec_external(t_cmd *cmd, t_shell *shell)
 {
+	int		status;
 	char	*PATH;
 	char	*PATH_VALUE;
 	char	**dirs;
@@ -41,27 +42,38 @@ int	exec_external(t_cmd *cmd, t_shell *shell)
 		//1. fork
 	child = fork();
 	if(child < 0)
+	{
+		free(PATH);
 		return (1); ////return code selon w_exit shell
-	//2.execve
+	}
+		//2.execve
 	else if (child == 0)
 	{
 		if(handle_redirections(cmd) == -1)
 			exit(1); //gère l'exit plus tard
-		if(execve(PATH, cmd->argv, shell->env))
+		if(execve(PATH, cmd->argv[0], shell->env) == -1)
 			exit(1); //gère l'exit plus tard
 	}
-	else
-	{
 	//Parent
-	//3.waitpid
-
-	//4.free path
+	waitpid(child, &status, 0);
+	if(WIFEXITED(status))
+	{
+		shell->exit_status = WEXITSTATUS(status);
+		free(PATH);
+		return (shell->exit_status);
 	}
+	//ici gère les signaux pour exit code
+	free(PATH);
+	return (1);
 }
+
+
 int	executor(t_cmd *cmd, t_shell *shell)
 {
-	handle_redirections(cmd);// ouvre les fichiers, dup2
 	if (is_builtin(cmd->argv[0]))
+	{
+		//corrige le problème des redirs entre internal et external
 		return (exec_builtin(cmd, shell));
-	return (exec_external(cmd, shell)); // fork + execve
+		return (exec_external(cmd, shell)); // fork + execve
+	}
 }
